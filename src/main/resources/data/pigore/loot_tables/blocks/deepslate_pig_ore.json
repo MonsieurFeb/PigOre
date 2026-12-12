@@ -7,27 +7,25 @@
         {
           "condition": "minecraft:match_tool",
           "predicate": {
-            "predicates": {
-              "minecraft:enchantments": [
-                {
-                  "enchantments": "minecraft:silk_touch",
-                  "levels": {
-                    "min": 1
-                  }
+            "enchantments": [
+              {
+                "enchantment": "minecraft:silk_touch",
+                "levels": {
+                  "min": 1
                 }
-              ]
-            }
+              }
+            ]
           }
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "pigore:pig_ore"
+          "name": "pigore:deepslate_pig_ore"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "pigore:blocks/pig_ore"
+  "random_sequence": "pigore:blocks/deepslate_pig_ore"
 }

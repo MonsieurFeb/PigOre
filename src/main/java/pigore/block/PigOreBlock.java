@@ -1,7 +1,6 @@
 package pigore.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
@@ -25,13 +24,8 @@ public class PigOreBlock extends Block {
         super.playerDestroy(level, player, pos, state, blockEntity, tool);
 
         if (!level.isClientSide && tool.is(ItemTags.PICKAXES)) {
-            // Получаем уровень зачарования "Шёлковое касание" на инструменте
-            var silkTouchHolder = level.registryAccess()
-                    .lookupOrThrow(Registries.ENCHANTMENT)
-                    .getOrThrow(Enchantments.SILK_TOUCH);
-            int silkTouchLevel = EnchantmentHelper.getItemEnchantmentLevel(silkTouchHolder, tool);
+            int silkTouchLevel = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.SILK_TOUCH, tool);
 
-            // Спавним свинью только если НЕТ Шёлкового касания
             if (silkTouchLevel == 0) {
                 Pig pig = EntityType.PIG.create(level);
                 if (pig != null) {

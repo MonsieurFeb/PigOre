@@ -1,16 +1,18 @@
 package pigore;
 
-import pigore.block.ModBlocks;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import pigore.block.ModBlocks;
 
 @Mod(PigOre.MODID)
 public class PigOre {
     public static final String MODID = "pigore";
 
-    public PigOre(IEventBus modEventBus) {
+    public PigOre() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModBlocks.register(modEventBus);
         modEventBus.addListener(this::addCreative);
     }

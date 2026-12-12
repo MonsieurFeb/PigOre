@@ -6,9 +6,9 @@
 
 ## Версии
 
-- Minecraft **1.21.1**
-- NeoForge **21.1.2xx**
-- Java **21**
+- Minecraft **1.20.1**
+- NeoForge **47.3.0** и выше
+- Java **17**
 
 Мод нужен и на клиенте, и на сервере
 
@@ -18,7 +18,7 @@
 
 ## Сборка
 
-Требуются **JDK 21** и Gradle 9.x. В проекте есть Gradle Wrapper:
+Требуются **JDK 17** и Gradle 8.5. В проекте есть Gradle Wrapper:
 
 ```bash
 ./gradlew build
