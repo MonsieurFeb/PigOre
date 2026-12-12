@@ -18,6 +18,7 @@ public class PigOre {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModBlocks.PIG_ORE);
+            event.accept(ModBlocks.DEEPSLATE_PIG_ORE);
         }
     }
 }

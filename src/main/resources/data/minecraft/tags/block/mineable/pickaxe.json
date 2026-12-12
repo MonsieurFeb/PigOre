@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "pigore:pig_ore"
+    "pigore:pig_ore",
+    "pigore:deepslate_pig_ore"
   ]
 }
