@@ -14,6 +14,7 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(PigOre.MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PigOre.MODID);
 
+    // Характеристики блоков
     public static final DeferredBlock<PigOreBlock> PIG_ORE = BLOCKS.register("pig_ore",
             () -> new PigOreBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE)

@@ -7,12 +7,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class PigOreBlock extends Block {
@@ -21,15 +21,16 @@ public class PigOreBlock extends Block {
     }
 
     @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
+    public void playerDestroy(@NotNull Level level, @NotNull Player player, @NotNull BlockPos pos, @NotNull BlockState state, @Nullable BlockEntity blockEntity, @NotNull ItemStack tool) {
         super.playerDestroy(level, player, pos, state, blockEntity, tool);
 
+        // Проверяем, что код выполняется на сервере и инструмент — кирка
         if (!level.isClientSide && tool.is(ItemTags.PICKAXES)) {
             // Получаем уровень зачарования "Шёлковое касание" на инструменте
             var silkTouchHolder = level.registryAccess()
                     .lookupOrThrow(Registries.ENCHANTMENT)
                     .getOrThrow(Enchantments.SILK_TOUCH);
-            int silkTouchLevel = EnchantmentHelper.getItemEnchantmentLevel(silkTouchHolder, tool);
+            int silkTouchLevel = tool.getEnchantmentLevel(silkTouchHolder);
 
             // Спавним свинью только если НЕТ Шёлкового касания
             if (silkTouchLevel == 0) {
