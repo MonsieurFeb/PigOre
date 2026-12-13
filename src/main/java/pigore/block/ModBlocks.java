@@ -18,6 +18,7 @@ public class ModBlocks {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, PigOre.MODID);
 
+    // Характеристики блоков
     public static final RegistryObject<Block> PIG_ORE = BLOCKS.register("pig_ore",
             () -> new PigOreBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE)
